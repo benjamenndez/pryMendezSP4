@@ -43,6 +43,7 @@
             lblCantidad = new Label();
             lblTotal = new Label();
             listBox1 = new ListBox();
+            lblNombreMozo = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvDatos).BeginInit();
             SuspendLayout();
             // 
@@ -52,6 +53,7 @@
             dgvDatos.Columns.AddRange(new DataGridViewColumn[] { colMozos, colComidas, colBebidasAlcohol, colBebidasSinAlcohol, colPostres });
             dgvDatos.Location = new Point(37, 58);
             dgvDatos.Name = "dgvDatos";
+            dgvDatos.RowHeadersVisible = false;
             dgvDatos.Size = new Size(522, 184);
             dgvDatos.TabIndex = 0;
             // 
@@ -109,6 +111,7 @@
             btnCerrar.TabIndex = 3;
             btnCerrar.Text = "Cerrar";
             btnCerrar.UseVisualStyleBackColor = false;
+            btnCerrar.Click += btnCerrar_Click;
             // 
             // btnValidarDatos
             // 
@@ -119,7 +122,7 @@
             btnValidarDatos.TabIndex = 4;
             btnValidarDatos.Text = "Validar Datos";
             btnValidarDatos.UseVisualStyleBackColor = false;
-            btnValidarDatos.Click += button2_Click;
+            btnValidarDatos.Click += btnValidarDatos_Click;
             // 
             // btnMozoDelDia
             // 
@@ -130,6 +133,7 @@
             btnMozoDelDia.TabIndex = 5;
             btnMozoDelDia.Text = "Mozo del Día";
             btnMozoDelDia.UseVisualStyleBackColor = false;
+            btnMozoDelDia.Click += btnMozoDelDia_Click;
             // 
             // btnTotales
             // 
@@ -140,12 +144,13 @@
             btnTotales.TabIndex = 6;
             btnTotales.Text = "Totales";
             btnTotales.UseVisualStyleBackColor = false;
+            btnTotales.Click += btnTotales_Click;
             // 
             // lblCantidad
             // 
             lblCantidad.AutoSize = true;
             lblCantidad.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblCantidad.Location = new Point(142, 259);
+            lblCantidad.Location = new Point(188, 259);
             lblCantidad.Name = "lblCantidad";
             lblCantidad.Size = new Size(22, 21);
             lblCantidad.TabIndex = 7;
@@ -165,17 +170,28 @@
             // 
             listBox1.FormattingEnabled = true;
             listBox1.ItemHeight = 15;
-            listBox1.Location = new Point(151, 284);
+            listBox1.Location = new Point(151, 297);
             listBox1.Name = "listBox1";
-            listBox1.Size = new Size(122, 34);
+            listBox1.Size = new Size(132, 34);
             listBox1.TabIndex = 9;
+            // 
+            // lblNombreMozo
+            // 
+            lblNombreMozo.AutoSize = true;
+            lblNombreMozo.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblNombreMozo.Location = new Point(151, 259);
+            lblNombreMozo.Name = "lblNombreMozo";
+            lblNombreMozo.Size = new Size(22, 21);
+            lblNombreMozo.TabIndex = 10;
+            lblNombreMozo.Text = "...";
             // 
             // frmVentas
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.GradientInactiveCaption;
-            ClientSize = new Size(596, 408);
+            ClientSize = new Size(577, 394);
+            Controls.Add(lblNombreMozo);
             Controls.Add(listBox1);
             Controls.Add(lblTotal);
             Controls.Add(lblCantidad);
@@ -187,6 +203,7 @@
             Controls.Add(lblTitulo);
             Controls.Add(dgvDatos);
             Name = "frmVentas";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Ventas La Milanga";
             Load += frmVentas_Load;
             ((System.ComponentModel.ISupportInitialize)dgvDatos).EndInit();
@@ -211,5 +228,6 @@
         private Label lblCantidad;
         private Label lblTotal;
         private ListBox listBox1;
+        private Label lblNombreMozo;
     }
 }
