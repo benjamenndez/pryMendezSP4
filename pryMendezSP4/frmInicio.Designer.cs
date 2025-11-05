@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmVentas));
             dgvDatos = new DataGridView();
             colMozos = new DataGridViewTextBoxColumn();
             colComidas = new DataGridViewTextBoxColumn();
@@ -42,7 +43,7 @@
             btnTotales = new Button();
             lblCantidad = new Label();
             lblTotal = new Label();
-            listBox1 = new ListBox();
+            lstResultado = new ListBox();
             lblNombreMozo = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvDatos).BeginInit();
             SuspendLayout();
@@ -166,14 +167,14 @@
             lblTotal.TabIndex = 8;
             lblTotal.Text = "total General:";
             // 
-            // listBox1
+            // lstResultado
             // 
-            listBox1.FormattingEnabled = true;
-            listBox1.ItemHeight = 15;
-            listBox1.Location = new Point(151, 297);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(132, 34);
-            listBox1.TabIndex = 9;
+            lstResultado.FormattingEnabled = true;
+            lstResultado.ItemHeight = 15;
+            lstResultado.Location = new Point(151, 297);
+            lstResultado.Name = "lstResultado";
+            lstResultado.Size = new Size(132, 34);
+            lstResultado.TabIndex = 9;
             // 
             // lblNombreMozo
             // 
@@ -192,7 +193,7 @@
             BackColor = SystemColors.GradientInactiveCaption;
             ClientSize = new Size(577, 394);
             Controls.Add(lblNombreMozo);
-            Controls.Add(listBox1);
+            Controls.Add(lstResultado);
             Controls.Add(lblTotal);
             Controls.Add(lblCantidad);
             Controls.Add(btnTotales);
@@ -202,6 +203,7 @@
             Controls.Add(lblMozoDia);
             Controls.Add(lblTitulo);
             Controls.Add(dgvDatos);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "frmVentas";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Ventas La Milanga";
@@ -227,7 +229,7 @@
         private Button btnTotales;
         private Label lblCantidad;
         private Label lblTotal;
-        private ListBox listBox1;
+        private ListBox lstResultado;
         private Label lblNombreMozo;
     }
 }
